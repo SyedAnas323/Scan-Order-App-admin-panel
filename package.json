@@ -7,7 +7,8 @@
                     "build":  "set __NEXT_PRIVATE_STANDALONE_CONFIG=\u0026\u0026 set __NEXT_PRIVATE_ORIGIN=\u0026\u0026 npx -y node@20 ./node_modules/next/dist/bin/next build",
                     "start":  "set __NEXT_PRIVATE_STANDALONE_CONFIG=\u0026\u0026 set __NEXT_PRIVATE_ORIGIN=\u0026\u0026 npx -y node@20 ./node_modules/next/dist/bin/next start",
                     "lint":  "next lint",
-                    "prisma:generate":  "npx -y node@20 ./node_modules/prisma/build/index.js generate"
+                    "prisma:generate":  "npx -y node@20 ./node_modules/prisma/build/index.js generate",
+                   "postinstall": "prisma generate"
                 },
     "dependencies":  {
                          "@prisma/client":  "^5.22.0",
