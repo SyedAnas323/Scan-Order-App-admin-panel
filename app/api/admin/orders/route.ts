@@ -1,10 +1,16 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
 import { requireAdminApiSession } from "@/lib/auth";
 import { Prisma } from "@prisma/client";
 
-function isMissingTableError(error: unknown) {
-  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2021";
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+function isRecoverableOrdersError(error: unknown) {
+  if (!(error instanceof Prisma.PrismaClientKnownRequestError)) {
+    return false;
+  }
+
+  return ["P2021", "P1000", "P1001"].includes(error.code);
 }
 
 export async function GET() {
@@ -12,6 +18,8 @@ export async function GET() {
   if (unauthorized) return unauthorized;
 
   try {
+    const { prisma } = await import("@/lib/prisma");
+
     const orders = await prisma.order.findMany({
       include: {
         restaurant: {
@@ -50,10 +58,11 @@ export async function GET() {
       }))
     });
   } catch (error) {
-    if (isMissingTableError(error)) {
+    if (isRecoverableOrdersError(error)) {
       return NextResponse.json({ orders: [] });
     }
 
-    throw error;
+    console.error("/api/admin/orders failed", error);
+    return NextResponse.json({ error: "Failed to load orders." }, { status: 500 });
   }
 }
