@@ -16,11 +16,18 @@ body {
 }
 
 .table-shell {
-  @apply overflow-hidden rounded-2xl bg-white shadow-panel ring-1 ring-slate-200;
+  @apply overflow-x-auto rounded-2xl bg-white shadow-panel ring-1 ring-slate-200;
 }
 
 .table-base {
-  @apply min-w-full divide-y divide-slate-200 text-sm;
+  @apply divide-y divide-slate-200 text-sm;
+  min-width: 780px;
+}
+
+@media (min-width: 1024px) {
+  .table-base {
+    min-width: 100%;
+  }
 }
 
 .table-base thead {
@@ -29,10 +36,12 @@ body {
 
 .table-base th {
   @apply px-4 py-3 text-left font-semibold text-slate-700;
+  white-space: nowrap;
 }
 
 .table-base td {
   @apply px-4 py-3 text-slate-700;
+  white-space: nowrap;
 }
 
 .table-base tbody tr:nth-child(even) {

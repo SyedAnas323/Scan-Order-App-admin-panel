@@ -38,7 +38,7 @@ export function Sidebar() {
   return (
     <>
       <button
-        className="fixed left-4 top-4 z-50 inline-flex rounded-xl bg-slate-900 p-3 text-white shadow-panel md:hidden"
+        className="fixed left-3 top-3 z-50 inline-flex rounded-xl bg-slate-900 p-2.5 text-white shadow-panel md:hidden"
         onClick={() => setMobileOpen(true)}
         type="button"
       >
@@ -55,7 +55,7 @@ export function Sidebar() {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-slate-900 px-5 py-6 text-white shadow-2xl transition-transform md:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-[88vw] max-w-72 flex-col bg-slate-900 px-5 py-6 text-white shadow-2xl transition-transform md:w-72 md:translate-x-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >

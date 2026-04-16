@@ -9,7 +9,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <Sidebar />
       <div className="md:pl-72">
         <Topbar />
-        <main className="p-4 md:p-8">{children}</main>
+        <main className="p-3 sm:p-4 md:p-8">{children}</main>
       </div>
     </div>
   );

@@ -99,7 +99,7 @@ export function PendingSignupWatcher() {
   if (!hasToasts) return null;
 
   return (
-    <div className="fixed right-4 top-24 z-[70] w-[min(92vw,390px)] space-y-3 md:right-8">
+    <div className="fixed left-3 right-3 top-20 z-[70] w-auto max-w-[390px] space-y-3 sm:left-auto sm:right-4 sm:top-24 md:right-8">
       {toasts.map((toast) => (
         <div
           className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xl ring-1 ring-slate-200"
@@ -135,3 +135,4 @@ export function PendingSignupWatcher() {
     </div>
   );
 }
+
